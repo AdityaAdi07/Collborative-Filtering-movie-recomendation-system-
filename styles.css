@@ -1,0 +1,594 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', serif;
+    background: 
+        radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%),
+        linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #0c0c0c 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #f5f5f5;
+    line-height: 1.7;
+    position: relative;
+}
+
+/* Movie theater curtain effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(139, 0, 0, 0.1) 2px,
+            rgba(139, 0, 0, 0.1) 4px
+        );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Spotlight effect */
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Cinematic header */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 40px 30px;
+    background: 
+        linear-gradient(135deg, rgba(139, 0, 0, 0.9) 0%, rgba(178, 34, 34, 0.8) 50%, rgba(139, 0, 0, 0.9) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: #ffd700;
+    text-shadow: 
+        0 0 10px rgba(255, 215, 0, 0.8),
+        0 0 20px rgba(255, 215, 0, 0.6),
+        0 0 30px rgba(255, 215, 0, 0.4);
+    font-weight: 700;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 2;
+}
+
+header p {
+    font-size: 1.4rem;
+    color: #f5f5f5;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    position: relative;
+    z-index: 2;
+}
+
+/* Movie reel decoration */
+header::after {
+    content: '🎬';
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2rem;
+    animation: rotate 4s linear infinite;
+    z-index: 2;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Movie poster style cards */
+.card {
+    background: 
+        linear-gradient(145deg, rgba(20, 20, 20, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="film" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="20" height="20" fill="%23000"/><rect x="0" y="8" width="20" height="4" fill="%23333"/><rect x="0" y="0" width="2" height="20" fill="%23333"/><rect x="18" y="0" width="2" height="20" fill="%23333"/></pattern></defs><rect width="100" height="100" fill="url(%23film)"/></svg>');
+    border: 3px solid #8b0000;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ffd700, #ff6b35, #ffd700);
+    background-size: 200% 100%;
+    animation: movieStrip 2s ease-in-out infinite;
+}
+
+@keyframes movieStrip {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(255, 215, 0, 0.3);
+    border-color: #ffd700;
+}
+
+.card h2 {
+    color: #ffd700;
+    margin-bottom: 25px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.card h2::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #ffd700, transparent);
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 18px 25px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #8b0000;
+    border-radius: 8px;
+    color: #f5f5f5;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #ffd700;
+    box-shadow: 
+        0 0 15px rgba(255, 215, 0, 0.3),
+        inset 0 0 15px rgba(255, 215, 0, 0.1);
+    background: rgba(0, 0, 0, 0.8);
+}
+
+input[type="text"]::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+button {
+    padding: 18px 30px;
+    background: linear-gradient(135deg, #8b0000 0%, #dc143c 50%, #8b0000 100%);
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 8px 25px rgba(139, 0, 0, 0.4),
+        0 0 20px rgba(255, 215, 0, 0.3);
+    background: linear-gradient(135deg, #dc143c 0%, #ff6347 50%, #dc143c 100%);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.results {
+    margin-top: 30px;
+    min-height: 60px;
+}
+
+/* Movie recommendation items */
+.recommendation-item {
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.8) 0%, rgba(20, 20, 20, 0.9) 100%);
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.recommendation-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #ffd700, #ff6b35);
+    transition: width 0.3s ease;
+}
+
+.recommendation-item:hover::before {
+    width: 8px;
+}
+
+.recommendation-item:hover {
+    background: linear-gradient(145deg, rgba(20, 20, 20, 0.9) 0%, rgba(40, 40, 40, 0.95) 100%);
+    transform: translateX(15px);
+    border-color: #ffd700;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+}
+
+.recommendation-item h3 {
+    color: #ffd700;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.recommendation-item .score {
+    color: #ff6b35;
+    font-weight: 600;
+    font-size: 1rem;
+    background: rgba(255, 107, 53, 0.2);
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+/* Metrics grid with movie poster style */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.metric-card {
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.8) 0%, rgba(20, 20, 20, 0.9) 100%);
+    border: 2px solid #8b0000;
+    color: #f5f5f5;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ffd700, #ff6b35, #ffd700);
+}
+
+.metric-card:hover {
+    border-color: #ffd700;
+    box-shadow: 0 12px 30px rgba(255, 215, 0, 0.2);
+    transform: translateY(-5px);
+}
+
+.metric-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.metric-card .value {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #ff6b35;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.metric-card .label {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+/* Status messages */
+.error {
+    background: linear-gradient(145deg, rgba(139, 0, 0, 0.8) 0%, rgba(178, 34, 34, 0.9) 100%);
+    color: #ffcccc;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #ff6b35;
+    margin-top: 20px;
+    border: 2px solid #8b0000;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.3);
+}
+
+.success {
+    background: linear-gradient(145deg, rgba(0, 100, 0, 0.8) 0%, rgba(0, 128, 0, 0.9) 100%);
+    color: #ccffcc;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #ffd700;
+    margin-top: 20px;
+    border: 2px solid #006400;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(0, 100, 0, 0.3);
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #333;
+    border-top: 4px solid #ffd700;
+    border-right: 4px solid #ff6b35;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-overlay p {
+    color: #ffd700;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.no-results {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 40px;
+    font-size: 1.2rem;
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.6) 0%, rgba(20, 20, 20, 0.8) 100%);
+    border-radius: 12px;
+    border: 2px dashed #666;
+}
+
+.suggestions {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #ccc;
+}
+
+.suggestions ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.suggestions li {
+    padding: 10px 0;
+    border-bottom: 1px solid #444;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: 'Crimson Text', serif;
+}
+
+.suggestions li:hover {
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+    padding-left: 15px;
+    border-radius: 6px;
+    border-color: #ffd700;
+}
+
+.suggestions li:last-child {
+    border-bottom: none;
+}
+
+/* Movie theater footer */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.9) 100%);
+    border-radius: 15px;
+    color: #ffd700;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+footer p {
+    font-size: 1.1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ffd700, #ff6b35);
+    border-radius: 6px;
+    border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffed4e, #ff8c42);
+}
+
+/* Responsive improvements */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .card {
+        padding: 25px;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+}
