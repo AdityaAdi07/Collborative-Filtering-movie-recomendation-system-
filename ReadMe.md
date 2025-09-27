@@ -1,116 +1,67 @@
-# Movie Recommender Web Application
+# 🎬 Movie Recommendation System  
 
-A web-based frontend for the movie recommender system with Flask backend API.
+## 🌟 Goal  
+The primary goal of this project is to **build a personalized movie recommendation system** that suggests relevant movies to users based on their preferences. By leveraging collaborative filtering techniques and neural networks, the system learns patterns from user ratings and predicts movies they are likely to enjoy.  
 
-## Features
+This project is not just about building a recommender—it demonstrates how real-world recommendation engines (like those used in Netflix or Amazon Prime) can be implemented from scratch, trained on open datasets, and evaluated using industry-standard metrics.  
 
-- **Movie Recommendations**: Enter a movie name and get personalized recommendations
-- **Model Evaluation**: Run evaluation metrics (Precision, Recall, F1 Score) on the trained model
-- **Modern UI**: Clean, responsive design with loading states and error handling
+---
 
-## Setup Instructions
+## 🚀 Project Overview  
+- **Training**: Built on user–movie rating datasets (`train_v2.csv` + `movies.csv`), the system learns embeddings for both users and movies.  
+- **Prediction**: A user enters a movie they like, and the model returns similar recommendations.  
+- **Evaluation**: The system evaluates performance using metrics such as **Precision**, **Recall**, and **F1-score**.  
+- **Deployment**: Instead of a terminal-only app, the system is designed to run via **Flask APIs** and serve a **frontend** where users can interact with recommendations on `localhost`.  
 
-### 1. Install Dependencies
+---
 
-```bash
-pip install -r requirements.txt
-```
+## 🏗️ Components  
+1. **Training (`train_notez.py`)**  
+   - Preprocesses data.  
+   - Builds the recommendation model.  
+   - Trains and saves model weights (`recsys_model.pth`).  
 
-### 2. Ensure Model Files Exist
+2. **Prediction (`predict.py` / Flask API)**  
+   - Loads trained model and encoders.  
+   - Accepts user input (movie name).  
+   - Returns top-N recommended movies.  
 
-Make sure you have the following files in your project directory:
-- `recsys_model.pth` (trained model)
-- `user_encoder.pkl` (user encoder)
-- `item_encoder.pkl` (movie encoder)
-- `movie_id_map.pkl` (movie ID mapping)
-- `data/movies.csv` (movie data)
-- `data/train_v2.csv` (training data)
+3. **Evaluation (`evaluate.py` / Flask API)**  
+   - Reloads trained model.  
+   - Tests recommendations against held-out data.  
+   - Outputs metrics: Precision, Recall, F1.  
 
-### 3. Start the Flask Backend
+4. **Frontend (HTML/CSS/JS)**  
+   - Two sections:  
+     - **Movie Recommendation** → Input + Results.  
+     - **Evaluation** → Button + Metrics table.  
+   - Communicates with backend via API calls.  
 
-```bash
-python app.py
-```
+---
 
-The API will be available at `http://localhost:5000`
+## 📊 Dataset Used  
+- **MovieLens Dataset** (publicly available).  
+- **Files included**:  
+  - `train_v2.csv` → user IDs, movie IDs, ratings.  
+  - `movies.csv` → movie IDs, titles, genres.  
+  - `train_merged.csv` → merged file (ratings + movie titles).  
 
-### 4. Open the Frontend
+---
 
-Open `index.html` in your web browser or serve it using a local server:
+## ⚡ Key Features  
+- End-to-end pipeline: **Data → Model → API → Frontend**.  
+- Trained recommendation engine with neural embeddings.  
+- Evaluation with industry metrics.  
+- Frontend for intuitive user interaction.  
 
-```bash
-# Using Python's built-in server
-python -m http.server 8000
-```
+---
 
-Then visit `http://localhost:8000`
+## 🎯 Why This Matters  
+Recommendation systems are the backbone of **modern digital platforms**—whether it’s movies, music, e-commerce, or education.  
 
-## API Endpoints
+This project illustrates:  
+- How to build a **scalable recommendation engine** from scratch.  
+- How to make it **user-facing** with an interactive frontend.  
+- How to **quantify performance** using evaluation metrics.  
 
-### POST `/recommend`
-Get movie recommendations based on input movie.
-
-**Request:**
-```json
-{
-    "movie_name": "Toy Story",
-    "top_n": 5
-}
-```
-
-**Response:**
-```json
-{
-    "input_movie": "Toy Story (1995)",
-    "recommendations": [
-        {
-            "title": "Movie Title",
-            "score": 0.85
-        }
-    ]
-}
-```
-
-### POST `/evaluate`
-Evaluate the model and return performance metrics.
-
-**Response:**
-```json
-{
-    "metrics": {
-        "precision": 0.75,
-        "recall": 0.68,
-        "f1_score": 0.71,
-        "total_samples": 1000
-    }
-}
-```
-
-### GET `/health`
-Health check endpoint.
-
-**Response:**
-```json
-{
-    "status": "healthy",
-    "model_loaded": true
-}
-```
-
-## Usage
-
-1. **Get Recommendations**: 
-   - Enter a movie name in the text box
-   - Click "Get Recommendations" or press Enter
-   - View the top 5 recommended movies
-
-2. **Evaluate Model**:
-   - Click "Run Evaluation" in the evaluation section
-   - View precision, recall, F1 score, and total samples
-
-## Troubleshooting
-
-- **API not accessible**: Make sure Flask server is running on port 5000
-- **Model not loaded**: Check that all required .pkl and .pth files exist
-- **Movie not found**: Try different movie names or check the suggestions
-- **CORS errors**: The Flask app includes CORS headers for cross-origin requests
+By simulating a real-world system, it bridges the gap between academic learning and production-ready solutions.  
